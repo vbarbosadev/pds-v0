@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://db:5432/cestacheck}
+    username: ${SPRING_DATASOURCE_USERNAME:cestacheck}
+    password: ${SPRING_DATASOURCE_PASSWORD:cestacheck123}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+ml-service:
+  base-url: ${ML_SERVICE_BASE_URL:http://ml-service:8001}
