@@ -19,7 +19,7 @@ services:
       retries: 10
 
   ml-service:
-    build: ./ml-service
+    build: ./fase-01-ml-service
     ports:
       - "8001:8001"
     depends_on:
@@ -27,10 +27,15 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://cestacheck:cestacheck123@db:5432/cestacheck
+      MODEL_ARTIFACTS_DIR: /app/data/models
+      DEFAULT_TRAIN_WINDOW_DAYS: 90
+      DEFAULT_PREDICTION_HORIZON_DAYS: 7
+      ENABLE_STATISTICAL_FALLBACK: "true"
+      ENABLE_PERSISTED_PREDICTIONS: "true"
     volumes:
-      - ./ml-service/data:/app/data
+      - ./fase-01-ml-service/data:/app/data
     healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health')\" || exit 1"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health/ready')\" || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10

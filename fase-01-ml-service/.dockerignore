@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.tmp_pytest/
+pytest-cache-files-*/
+tests/.workdir/
+tests/__pycache__/
+cestacheck_ml/__pycache__/
+cestacheck_ml/*/__pycache__/
